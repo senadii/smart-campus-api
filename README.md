@@ -1,12 +1,130 @@
-# Smart Campus Sensor & Room Management API
+# 🏫 Smart Campus API
 
-This is a RESTful API built with JAX-RS (Jersey) and Maven for managing campus rooms and their associated sensors.
+A RESTful API built using **Java 17**, **JAX-RS (Jersey)**, **Maven**, and deployed on **Apache Tomcat 9**.
+The API manages campus **rooms**, **sensors**, and **sensor readings** using an in-memory data store.
 
-## Setup and Running
+---
 
-1. Compile the project: `mvn clean compile`
-2. Run the embedded server: `mvn exec:java`
-3. Access the API discovery endpoint at: `http://localhost:8080/api/v1`
+## 📌 API Overview
+
+The API follows REST principles and exposes three main resources:
+
+| Resource  | Path                              | Description                          |
+| --------- | --------------------------------- | ------------------------------------ |
+| Discovery | `/api/v1`                         | Entry point with available endpoints |
+| Rooms     | `/api/v1/rooms`                   | Manage rooms                         |
+| Sensors   | `/api/v1/sensors`                 | Manage sensors                       |
+| Readings  | `/api/v1/sensors/{id}/readings`   | Manage sensor readings               |
+
+### Key Features
+
+* Create, view, and delete rooms
+* Assign sensors to rooms
+* Add and retrieve sensor readings
+* Filter sensors using query parameters (`?type=...`)
+* Sub-resource for sensor readings
+* Proper HTTP status codes and error handling
+
+---
+
+## ⚙️ Build & Run Instructions
+
+### 1. Build the Project
+
+```bash
+mvn clean package
+```
+
+This generates:
+
+```
+target/smart-campus-api.war
+```
+
+### 2. Deploy to Tomcat 9
+
+Copy the WAR file into Tomcat's `webapps` folder:
+
+```bash
+copy target/smart-campus-api.war C:\apache-tomcat-9\webapps\
+```
+
+### 3. Start Tomcat
+
+```bash
+C:\apache-tomcat-9\bin\startup.bat
+```
+
+### 4. Access the API
+
+Base URL:
+
+```
+http://localhost:8080/smart-campus-api/api/v1
+```
+
+Test the discovery endpoint:
+
+```bash
+curl http://localhost:8080/smart-campus-api/api/v1
+```
+
+---
+
+## 🔗 Sample curl Commands
+
+### 1. Create a Room
+
+```bash
+curl -X POST http://localhost:8080/smart-campus-api/api/v1/rooms \
+-H "Content-Type: application/json" \
+-d '{"id":"room-1","name":"Lab","capacity":30}'
+```
+
+### 2. Get All Rooms
+
+```bash
+curl http://localhost:8080/smart-campus-api/api/v1/rooms
+```
+
+### 3. Create a Sensor
+
+```bash
+curl -X POST http://localhost:8080/smart-campus-api/api/v1/sensors \
+-H "Content-Type: application/json" \
+-d '{"id":"sensor-1","type":"CO2","status":"ACTIVE","roomId":"room-1"}'
+```
+
+### 4. Add a Sensor Reading
+
+```bash
+curl -X POST http://localhost:8080/smart-campus-api/api/v1/sensors/sensor-1/readings \
+-H "Content-Type: application/json" \
+-d '{"id":"r1","value":400,"timestamp":"2026-04-23T10:00:00"}'
+```
+
+### 5. Get Sensor Readings
+
+```bash
+curl http://localhost:8080/smart-campus-api/api/v1/sensors/sensor-1/readings
+```
+
+### 6. Filter Sensors by Type
+
+```bash
+curl "http://localhost:8080/smart-campus-api/api/v1/sensors?type=CO2"
+```
+
+---
+
+## ✅ Notes
+
+* Returns proper HTTP status codes (`200`, `201`, `204`, `404`, `409`, `422`, `503`)
+* Uses in-memory storage (data resets when server restarts)
+* Designed to be simple, clear, and aligned with coursework requirements
+
+---
+
 
 ## Answers to Report Questions
 
